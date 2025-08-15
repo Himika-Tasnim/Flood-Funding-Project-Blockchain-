@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloodFunding</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            margin-top: 0;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"], input[type="number"], input[type="submit"], button, select {
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: calc(100% - 22px);
+        }
+        input[type="submit"], button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover, button:hover {
+            background-color: #0056b3;
+        }
+        .report, .details {
+            margin: 20px 0;
+        }
+        .report p, .details p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Flood Funding</h1>
+        <p>Supporting Flood Victims</p>
+    </header>
+    <div class="container">
+        <section>
+            <h2>Register as a Donor</h2>
+            <form id="registerDonorForm" onsubmit="App.registerDonor(); return false ;">
+                <input type="text" id="donorName" placeholder="Donor Name" required>
+                <input type="number" id="donorMobile" placeholder="Mobile Number" required>
+                <input type="submit" value="Register">
+            </form>
+        </section>
+        <section>
+            <h2>Donate</h2>
+            <form id="donateForm" onsubmit="App.donate(); return false ; ">
+                <select id="receiverName" required>
+                    <option value="">Select Receiver</option>
+                    <option value="Sylhet">Sylhet</option>
+                    <option value="Chittagong North">Chittagong North</option>
+                    <option value="Chittagong South">Chittagong South</option>
+                </select>
+                <input type="number" id="donorMobileDonate" placeholder="Your Mobile Number" required>
+                <input type="number" id="donationAmount" placeholder="Donation Amount" required>
+                <input type="submit" value="Donate">
+            </form>
+        </section>
+        <section class="report">
+            <h2>Donation Report</h2>
+            <button onclick="App.getDonationReport(); return false ;">Fetch Report</button>
+            <div id="reportOutput"></div>
+        </section>
+        <section class="details">
+            <h2>Donor Details</h2>
+            <input type="text" id="donorAddress" placeholder="Donor Address">
+            <button onclick="App.fetchDonorDetails()">Get Details</button>
+            <div id="donorDetailsOutput"></div>
+        </section>
+    </div>
+    <p id="accountAddress" class="text-center"></p>
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/web3.min.js"></script>
+    <script src="js/truffle-contract.js"></script>
+    <script src="js/app.js"></script>
+    
+</body>
+</html>
